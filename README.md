@@ -8,7 +8,7 @@ A static portfolio built with HTML, CSS and JavaScript. The selected work sectio
 | --- | --- |
 | [Al-Azhar Medical Lab](https://github.com/XenosPro/al-azhar-medical-lab) | Appointment management and educational AI demos |
 | [Project Nexus](https://github.com/XenosPro/project-nexus-n8n) | Bilingual customer inquiry routing with n8n |
-| [Tebnidja Cherchelloise](https://anis-abdesselamyene.vercel.app/#tebnidja) | Private restaurant demo, cart and menu price regression tests |
+| [Tebnidja Cherchelloise](https://tebnidja-cherchelloise.pages.dev/) | Live restaurant menu, cart and menu price regression tests |
 | [Project Velocity](https://github.com/XenosPro/project-velocity) | WebGL parkour and replay verification |
 
 ## Local preview
