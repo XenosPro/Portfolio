@@ -1,28 +1,20 @@
-# Anis — AI & Machine Learning Portfolio
+# Anis Abdesselamyene · Portfolio
 
-Personal portfolio website showcasing selected work across machine learning, deep learning, LLM/API integration and full-stack AI applications.
+[View portfolio](https://anis-abdesselamyene.vercel.app/)
 
-**Live portfolio:** https://xenospro.github.io/Portfolio/
+A static portfolio built with HTML, CSS and JavaScript. The selected work section includes project filters, technical notes and links to public code and demos.
 
-## Featured projects
+| Project | Focus |
+| --- | --- |
+| [Al-Azhar Medical Lab](https://github.com/XenosPro/al-azhar-medical-lab) | Appointment management and educational AI demos |
+| [Project Nexus](https://github.com/XenosPro/project-nexus-n8n) | Bilingual customer inquiry routing with n8n |
+| [Tebnidja Cherchelloise](https://anis-abdesselamyene.vercel.app/#tebnidja) | Private restaurant demo, cart and menu price regression tests |
+| [Project Velocity](https://github.com/XenosPro/project-velocity) | WebGL parkour and replay verification |
 
-- **Chiali Care Connect** — collaborative healthcare web application with authentication, appointments, a signed-in clinic assistant and FastAPI-powered diabetes risk screening.
-- **Medical Insurance Cost Predictor** — end-to-end regression project using XGBoost with a deployed Streamlit interface.
-- **Project Alpha** — Gemini-powered machine-learning quiz engine with structured outputs, validation, XP and streak tracking.
-- **Tally** — full-stack budget and expense tracker with Supabase and AI-assisted receipt extraction.
-- **Transfer Learning Study** — Cats vs. Dogs experiments across multiple ImageNet-pretrained CNN architectures.
-- **Flappy Bird** — browser game built with HTML5 Canvas and vanilla JavaScript.
+## Local preview
 
-## Stack
+Open `index.html` or run `python -m http.server 8080` in the repository root and visit http://localhost:8080.
 
-Python · Pandas · NumPy · Scikit-learn · XGBoost · TensorFlow · Keras · FastAPI · Streamlit · React · TypeScript · Supabase · Git/GitHub
+## Deployment
 
-## Repository structure
-
-- `index.html` — portfolio website served through GitHub Pages.
-- `project_alpha/` — current source for the Project Alpha Streamlit app.
-- `insurance_cost_prediction.ipynb` — legacy copy kept for now; the maintained insurance project lives in [XenosPro/insurance-calculator](https://github.com/XenosPro/insurance-calculator).
-
-## Run locally
-
-Open `index.html` in a browser, or serve the folder with any static HTTP server.
+Vercel copies only `index.html` and `images/` into `dist/`. The original maintenance page remains available in the repository. Project Alpha and the older insurance notebook are retained separately from the portfolio build.

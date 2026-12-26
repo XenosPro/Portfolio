@@ -1,1299 +1,488 @@
 <!DOCTYPE html>
-
 <html lang="en">
-
 <head>
-
 <meta charset="UTF-8">
-
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Anis — AI & Machine Learning Developer</title>
-
-<meta name="description" content="Anis — AI & Machine Learning Developer building practical ML systems, AI applications and full-stack products.">
-
-<meta name="theme-color" content="#f4f2ed">
-
-<meta property="og:title" content="Anis — AI & Machine Learning Developer">
-
+<title>Anis Abdesselamyene — AI & Machine Learning Developer</title>
+<meta name="description" content="Anis Abdesselamyene — AI & Machine Learning Developer building practical ML systems, AI applications and full-stack products.">
+<meta name="theme-color" content="#050e20">
+<meta property="og:title" content="Anis Abdesselamyene — AI & Machine Learning Developer">
 <meta property="og:description" content="Machine learning, AI applications and full-stack projects by Anis.">
-
 <meta property="og:type" content="website">
-
 <style>
-
 @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
-
 :root{
-
   --bg:#07152d;
-
   --paper:rgba(12,31,61,.72);
-
   --ink:#eef5ff;
-
   --muted:#9fb2cc;
-
   --line:rgba(148,180,220,.18);
-
   --soft:rgba(55,93,145,.28);
-
   --accent:#66d9ff;
-
   --dark:#030b1b;
-
   --dark2:#081a36;
-
   --white:#f3f8ff;
-
   --max:1180px;
-
 }
-
 *{box-sizing:border-box}
-
 html{scroll-behavior:smooth}
-
 body{
-
   margin:0;
-
   background:
-
     radial-gradient(circle at 82% 12%, rgba(39,122,255,.22), transparent 30%),
-
     radial-gradient(circle at 15% 75%, rgba(0,205,255,.10), transparent 32%),
-
     linear-gradient(135deg,#020817 0%,#071a38 48%,#0a2850 100%);
-
   background-attachment:fixed;
-
   color:var(--ink);
-
   font-family:"DM Sans",system-ui,sans-serif;
-
   line-height:1.55;
-
   overflow-x:hidden;
-
 }
-
 ::selection{background:var(--accent);color:var(--ink)}
-
 a{color:inherit;text-decoration:none}
-
 button{font:inherit}
-
 .container{width:min(var(--max),calc(100% - 48px));margin:auto}
-
 .progress{
-
   position:fixed;top:0;left:0;height:3px;width:0;
-
   background:var(--ink);z-index:1000;
-
   transition:width .08s linear;
-
 }
-
 nav{
-
   position:fixed;top:0;left:0;right:0;z-index:100;
-
   background:rgba(3,11,27,.78);
-
   backdrop-filter:blur(16px);
-
   border-bottom:1px solid rgba(17,18,15,.1);
-
 }
-
 .nav{
-
   height:76px;display:flex;align-items:center;justify-content:space-between;
-
 }
-
 .brand{
-
   font-family:"Space Grotesk",sans-serif;font-size:20px;font-weight:700;
-
   letter-spacing:-.05em;
-
 }
-
 .brand i{font-style:normal;font-weight:500}
-
 .nav-links{display:flex;gap:30px;font:13px "DM Mono",monospace;color:var(--muted)}
-
 .nav-links a{transition:color .2s}
-
 .nav-links a:hover{color:var(--ink)}
-
 .nav-status{
-
   display:flex;align-items:center;gap:8px;
-
   font:11px "DM Mono",monospace;color:var(--muted);
-
 }
-
 .status-dot{width:7px;height:7px;border-radius:50%;background:#7bc51e;box-shadow:0 0 0 4px rgba(123,197,30,.13)}
-
 .hero{
-
   min-height:100vh;padding:150px 0 70px;
-
   display:flex;align-items:center;
-
 }
-
 .hero-grid{
-
   width:100%;display:grid;grid-template-columns:1.2fr .8fr;
-
   gap:70px;align-items:end;
-
 }
-
 .kicker{
-
   display:flex;align-items:center;gap:12px;
-
   font:12px "DM Mono",monospace;text-transform:uppercase;letter-spacing:.04em;
-
   color:var(--muted);margin-bottom:24px;
-
 }
-
 .kicker::before{content:"";width:38px;height:1px;background:var(--ink)}
-
 h1{
-
   font-family:"Space Grotesk",sans-serif;
-
   font-size:clamp(58px,9.2vw,132px);
-
   line-height:.86;letter-spacing:-.075em;
-
   margin:0 0 34px;max-width:900px;
-
 }
-
 .hero-title-accent{display:block}
-
 .hero-copy{
-
   max-width:610px;font-size:20px;color:var(--muted);
-
   margin:0 0 34px;
-
 }
-
 .hero-actions{display:flex;gap:10px;flex-wrap:wrap}
-
 .btn{
-
   display:inline-flex;align-items:center;justify-content:center;gap:10px;
-
   min-height:46px;padding:0 17px;border:1px solid var(--ink);
-
   font:12px "DM Mono",monospace;text-transform:uppercase;letter-spacing:.02em;
-
   transition:.25s ease;
-
 }
-
 .btn.primary{background:var(--ink);color:var(--dark)}
-
 .btn:hover{transform:translateY(-3px);box-shadow:5px 5px 0 var(--ink)}
-
 .btn.primary:hover{background:var(--accent);color:var(--dark)}
-
-.hero-mark{
-
-  min-height:330px;border:1px solid var(--line);background:var(--paper);
-
-  position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;
-
-}
-
-.hero-mark::before,.hero-mark::after{
-
-  content:"";position:absolute;border:1px solid var(--line);border-radius:50%;
-
-}
-
-.hero-mark::before{width:380px;height:380px}
-
-.hero-mark::after{width:250px;height:250px}
-
-.mark-letter{
-
-  position:relative;z-index:2;font-family:"Space Grotesk",sans-serif;
-
-  font-size:180px;line-height:1;font-weight:700;letter-spacing:-.12em;
-
-}
-
-.mark-corner{
-
-  position:absolute;z-index:3;font:10px "DM Mono",monospace;color:var(--muted);
-
-}
-
-.mark-corner.t{top:15px;left:16px}
-
-.mark-corner.r{top:15px;right:16px}
-
-.mark-corner.b{bottom:15px;left:16px}
-
-.mark-corner.br{bottom:15px;right:16px}
-
-.ticker{
-
-  border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);
-
-  overflow:hidden;white-space:nowrap;padding:13px 0;
-
-  font:11px "DM Mono",monospace;text-transform:uppercase;
-
-}
-
-.ticker-track{display:inline-block;animation:marquee 24s linear infinite}
-
-.ticker span{margin-right:55px}
-
-@keyframes marquee{to{transform:translateX(-50%)}}
-
 section{padding:120px 0;border-bottom:1px solid var(--line)}
-
 .section-top{
-
   display:grid;grid-template-columns:110px 1fr;gap:35px;margin-bottom:55px;
-
 }
-
 .section-num{font:12px "DM Mono",monospace;color:var(--muted)}
-
 .section-title{
-
   font-family:"Space Grotesk",sans-serif;font-size:clamp(38px,5vw,68px);
-
   line-height:.95;letter-spacing:-.065em;margin:0;
-
 }
-
 .section-intro{max-width:650px;color:var(--muted);font-size:17px;margin:20px 0 0}
-
 .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line)}
-
 .about-main,.about-facts{background:var(--paper);padding:38px}
-
 .about-main p{font-size:22px;line-height:1.35;margin:0 0 22px;max-width:650px}
-
 .about-main p:last-child{margin-bottom:0}
-
 .about-facts{display:flex;flex-direction:column;justify-content:space-between}
-
 .fact{padding:20px 0;border-bottom:1px solid var(--line)}
-
 .fact:first-child{padding-top:0}
-
 .fact:last-child{border-bottom:0;padding-bottom:0}
-
 .fact-label{display:block;font:10px "DM Mono",monospace;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
-
 .fact-value{font-family:"Space Grotesk",sans-serif;font-size:22px;letter-spacing:-.03em}
-
-.project-tools{
-
-  display:flex;justify-content:space-between;align-items:center;gap:20px;
-
-  margin-bottom:20px;
-
-}
-
-.filters{display:flex;gap:7px;flex-wrap:wrap}
-
-.filter{
-
-  border:1px solid var(--line);background:transparent;color:var(--muted);
-
-  padding:8px 12px;font:10px "DM Mono",monospace;text-transform:uppercase;
-
-  cursor:pointer;transition:.2s;
-
-}
-
-.filter:hover,.filter.active{background:var(--ink);color:var(--dark);border-color:var(--ink)}
-
-.project-count{font:11px "DM Mono",monospace;color:var(--muted)}
-
-.projects{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
-
-.project{
-
-  background:var(--paper);border:1px solid var(--line);
-
-  padding:30px;position:relative;min-height:330px;
-
-  display:flex;flex-direction:column;justify-content:space-between;
-
-  transition:.35s ease;overflow:hidden;
-
-}
-
-.project::before{
-
-  content:"";position:absolute;inset:0;z-index:0;
-
-  opacity:.9;pointer-events:none;
-
-  background:
-
-    radial-gradient(circle at 85% 15%, var(--project-glow,rgba(102,217,255,.22)), transparent 32%),
-
-    linear-gradient(135deg,var(--project-base,rgba(12,31,61,.9)),rgba(3,11,27,.78));
-
-}
-
-.project > *{position:relative;z-index:2}
-
-.project .project-num,.project p,.project .tag{position:relative;z-index:2}
-
-.project::after{
-
-  content:"↗";position:absolute;right:25px;top:22px;z-index:3;
-
-  font:22px "DM Mono",monospace;opacity:.25;transition:.25s;
-
-}
-
-.project.insurance{--project-glow:rgba(102,166,255,.32);--project-base:rgba(15,43,89,.9)}
-
-.project.alpha{--project-glow:rgba(190,120,255,.34);--project-base:rgba(45,24,82,.9)}
-
-.project.tally{--project-glow:rgba(62,220,145,.32);--project-base:rgba(10,65,52,.9)}
-
-.project.cats{--project-glow:rgba(255,174,88,.30);--project-base:rgba(73,43,25,.9)}
-
-.project.flappy{--project-glow:rgba(87,190,255,.34);--project-base:rgba(17,65,100,.9)}
-
-.project.insurance::before{
-
-  background:
-
-    radial-gradient(circle at 78% 20%,rgba(102,180,255,.3),transparent 26%),
-
-    linear-gradient(135deg,rgba(12,43,91,.95),rgba(3,16,38,.84)),
-
-    linear-gradient(165deg,transparent 55%,rgba(102,217,255,.08) 56%,transparent 57%);
-
-}
-
-.project.alpha::before{
-
-  background:
-
-    radial-gradient(circle at 82% 18%,rgba(207,131,255,.34),transparent 25%),
-
-    linear-gradient(135deg,rgba(52,27,91,.95),rgba(13,12,40,.84)),
-
-    repeating-linear-gradient(45deg,transparent 0 28px,rgba(206,145,255,.045) 29px 30px);
-
-}
-
-.project.tally::before{
-
-  background:
-
-    radial-gradient(circle at 84% 20%,rgba(67,232,157,.3),transparent 27%),
-
-    linear-gradient(135deg,rgba(9,67,54,.95),rgba(3,25,28,.84)),
-
-    linear-gradient(160deg,transparent 52%,rgba(67,232,157,.08) 53%,transparent 54%);
-
-}
-
-.project.cats::before{
-
-  background:
-
-    radial-gradient(circle at 82% 20%,rgba(255,180,92,.3),transparent 27%),
-
-    linear-gradient(135deg,rgba(75,43,25,.95),rgba(28,18,18,.84)),
-
-    repeating-linear-gradient(90deg,transparent 0 54px,rgba(255,196,120,.045) 55px 56px);
-
-}
-
-.project.flappy::before{
-
-  background:
-
-    radial-gradient(circle at 82% 18%,rgba(85,198,255,.34),transparent 28%),
-
-    linear-gradient(135deg,rgba(17,72,107,.95),rgba(4,28,52,.84)),
-
-    repeating-linear-gradient(0deg,transparent 0 34px,rgba(134,222,255,.045) 35px 36px);
-
-}
-
-.project::after{
-
-  content:"↗";position:absolute;right:25px;top:22px;
-
-  font:22px "DM Mono",monospace;opacity:.25;transition:.25s;
-
-}
-
-.project:hover{transform:translateY(-6px);border-color:var(--ink);box-shadow:8px 8px 0 rgba(102,217,255,.55)}
-
-.project:hover::after{opacity:1;transform:translate(3px,-3px)}
-
-.project.featured{grid-column:span 8;min-height:450px;background:var(--dark);color:var(--white);border-color:rgba(102,217,255,.25)}
-
-.project.featured:hover{box-shadow:8px 8px 0 var(--accent)}
-
-.project.side{grid-column:span 4}
-
-.project.half{grid-column:span 6}
-
-.project-num{font:10px "DM Mono",monospace;color:var(--muted);text-transform:uppercase}
-
-.project.featured .project-num{color:#a9c7c9}
-
-.project h3{
-
-  font-family:"Space Grotesk",sans-serif;font-size:clamp(27px,3vw,44px);
-
-  line-height:.98;letter-spacing:-.055em;margin:13px 0 15px;max-width:700px;
-
-}
-
-.project.side h3,.project.half h3{font-size:28px}
-
-.project p{color:var(--muted);max-width:620px;margin:0 0 20px}
-
-.project.featured p{color:#c0d7d8}
-
-.project-bottom{display:flex;justify-content:space-between;align-items:end;gap:20px}
-
-.tags{display:flex;flex-wrap:wrap;gap:6px}
-
-.tag{
-
-  padding:5px 7px;border:1px solid var(--line);
-
-  font:9px "DM Mono",monospace;color:var(--muted);text-transform:uppercase;
-
-}
-
-.project.featured .tag{border-color:rgba(102,217,255,.25);color:#c4e2e4}
-
-.project-link{font:11px "DM Mono",monospace;white-space:nowrap}
-
-.project-link:hover{text-decoration:underline}
-
-.hidden{display:none!important}
-
 .expertise-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
-
 .expertise{
-
   background:var(--paper);padding:28px;min-height:230px;
-
   transition:.25s;
-
 }
-
 .expertise:hover{background:var(--ink);color:var(--white)}
-
 .expertise-number{font:10px "DM Mono",monospace;color:var(--muted)}
-
 .expertise h3{font-family:"Space Grotesk",sans-serif;font-size:24px;letter-spacing:-.04em;margin:35px 0 10px}
-
 .expertise p{font-size:13px;color:var(--muted);margin:0}
-
 .expertise:hover p{color:#aeb3a8}
-
 .stack-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-
 .stack-item{
-
   border:1px solid var(--line);background:var(--paper);padding:22px;
-
   min-height:105px;transition:.2s;
-
 }
-
 .stack-item:hover{border-color:var(--ink);transform:translateY(-3px)}
-
 .stack-item b{font-family:"Space Grotesk",sans-serif;font-size:18px}
-
 .stack-item span{display:block;color:var(--muted);font:10px "DM Mono",monospace;margin-top:7px}
-
 .contact{
-
   background:var(--dark);color:var(--white);border-bottom:0;
-
   position:relative;overflow:hidden;
-
 }
-
 .contact::before{
-
   content:"";position:absolute;width:520px;height:520px;border:1px solid #30342c;
-
   border-radius:50%;right:-150px;top:-180px;
-
 }
-
 .contact-inner{position:relative;z-index:1}
-
 .contact .section-num{color:#858a80}
-
 .contact .section-intro{color:#aeb3a8}
-
 .contact-email{
-
   display:inline-block;font-family:"Space Grotesk",sans-serif;
-
   font-size:clamp(27px,4vw,55px);letter-spacing:-.06em;
-
   margin:30px 0 38px;border-bottom:2px solid var(--accent);
-
 }
-
 .contact-email:hover{color:var(--accent)}
-
 .contact-links{display:flex;gap:10px;flex-wrap:wrap}
-
 .contact .btn{border-color:#555a50;color:var(--white)}
-
 .contact .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--ink)}
-
 .contact .btn:hover{box-shadow:5px 5px 0 var(--accent)}
-
 footer{padding:25px 0;background:var(--dark);color:#777c72;font:10px "DM Mono",monospace}
-
 .footer-inner{display:flex;justify-content:space-between;gap:20px}
-
-.reveal{opacity:0;transform:translateY(25px);transition:opacity .7s ease,transform .7s ease}
-
-.reveal.visible{opacity:1;transform:none}
-
 @media(max-width:900px){
-
   .hero-grid{grid-template-columns:1fr;gap:45px}
-
-  .hero-mark{min-height:270px}
-
   .about-grid{grid-template-columns:1fr}
-
   .expertise-grid{grid-template-columns:1fr 1fr}
-
   .stack-grid{grid-template-columns:1fr 1fr}
-
-  .project.featured,.project.side,.project.half{grid-column:span 12}
-
-  .project.featured{min-height:380px}
-
 }
-
 @media(max-width:650px){
-
   .container{width:min(var(--max),calc(100% - 30px))}
-
   .nav{height:65px}
-
   .nav-links,.nav-status{display:none}
-
   .hero{padding-top:125px}
-
   h1{font-size:clamp(54px,17vw,90px)}
-
   .hero-copy{font-size:17px}
-
   section{padding:80px 0}
-
   .section-top{grid-template-columns:45px 1fr;gap:15px;margin-bottom:35px}
-
   .section-title{font-size:42px}
-
   .about-main,.about-facts{padding:25px}
-
   .about-main p{font-size:19px}
-
   .expertise-grid,.stack-grid{grid-template-columns:1fr}
-
-  .project{padding:23px;min-height:300px}
-
-  .project.featured{min-height:350px}
-
-  .project-bottom{align-items:flex-start;flex-direction:column}
-
   .contact-email{font-size:27px}
-
   .footer-inner{flex-direction:column}
-
 }
-
-/* V3 project spotlight — scoped to Cats vs. Dogs; other cards are unchanged. */
-
-.project.cats .project-bottom{flex-direction:column;align-items:flex-start;gap:16px}
-
-.cats-insight{
-
-  font:11px "DM Mono",monospace;color:#ffcb8a;
-
-  border-left:2px solid rgba(255,186,105,.62);
-
-  padding-left:12px;margin:0 0 20px;line-height:1.65;
-
-}
-
-.cats-actions{display:flex;flex-wrap:wrap;gap:9px}
-
-.cats-actions .project-link{
-
-  display:inline-flex;align-items:center;justify-content:center;
-
-  min-height:36px;padding:8px 11px;border:1px solid rgba(255,195,122,.34);
-
-  background:rgba(7,15,30,.32);font-size:10px;text-decoration:none;
-
-  transition:background .22s ease,border-color .22s ease,transform .22s ease;
-
-}
-
-.cats-actions .project-link:hover{
-
-  background:rgba(255,176,88,.16);border-color:rgba(255,195,122,.75);
-
-  transform:translateY(-2px);
-
-}
-
-.cats-actions .project-link.primary{
-
-  background:rgba(255,174,88,.18);border-color:rgba(255,195,122,.68);color:#ffe0b7;
-
-}
-
+:root{--muted:#afc3df;--line:rgba(147,188,244,.22);--max:1150px}
+body{background:#050e20;color:var(--ink)}
+::selection{background:var(--accent);color:var(--dark)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:5px}
+html{scroll-padding-top:76px}
+nav{border-color:var(--line);background:rgba(5,14,32,.88)}
+.brand i,.hero-title-accent,.label{color:var(--accent)}
+.hero{position:relative;isolation:isolate;overflow:hidden;min-height:min(760px,93svh);padding:169px 0 108px;background:radial-gradient(ellipse at 78% 52%,#0a3166,transparent 55%),linear-gradient(115deg,#040d20,#071733)}
+.hero .container{position:relative}
+.hero canvas{position:absolute;right:-4%;top:4%;width:68%;height:100%;z-index:-1;mask-image:linear-gradient(90deg,transparent,#000 38%);pointer-events:none}
+.kicker{font-size:14px;letter-spacing:.09em;color:#b9cde5}
+.kicker:before{background:var(--accent)}
+h1{font-size:clamp(55px,7.15vw,104px);line-height:1.02;letter-spacing:-.066em;margin-bottom:26px}
+.hero-copy{font-size:clamp(17px,1.5vw,21px);max-width:min(51%,550px);line-height:1.6}
+.hero-actions,.contact-links{align-items:center;gap:24px}
+.btn{padding:0;font-size:13px;text-transform:none;border:none;min-height:46px}
+.btn.primary,.contact .btn.primary{color:#041325;background:var(--accent);border-radius:7px;padding-inline:20px;font-weight:600}
+.btn:hover,.contact .btn:hover{box-shadow:none;color:var(--accent)}
+.btn.primary:hover{color:#041325;background:#aeeaff}
+section{padding:86px 0}
+.section-top{grid-template-columns:1fr;gap:12px;margin-bottom:32px}
+.section-title{font-size:clamp(34px,4vw,56px);line-height:1.1;letter-spacing:-.05em}
+.work-heading{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:26px;margin-bottom:36px}
+.filters,.actions{display:flex;gap:8px;flex-wrap:wrap}
+.filter{cursor:pointer;font-size:14px;color:var(--muted);border:1px solid var(--line);border-radius:24px;background:transparent;padding:9px 15px}
+.filter:hover{border-color:var(--accent)}
+.filter.active{background:#123250;color:var(--accent);border-color:#4383a8}
+.projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}
+.project{border-radius:15px;overflow:hidden;background:#0a1931;border:1px solid var(--line);transition:border-color .25s;scroll-margin-top:10px}
+.project:hover{border-color:#42739b}
+.project.hidden{display:none}
+.cover{aspect-ratio:2.24;overflow:hidden;position:relative;display:grid;place-items:center;background:#091831}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.flow{background:radial-gradient(#5873b060 1px,transparent 1.5px) 0 0/16px 16px,radial-gradient(ellipse at 50% 60%,#372565,#0b1228 90%)}
+.steps{width:86%;display:flex;align-items:center;justify-content:center}
+.steps span{background:#1e2044;border:1px solid #9486e9;color:#e0dfff;border-radius:12px;font:clamp(11px,1.23vw,16px) "DM Mono",monospace;padding:5% 4%;box-shadow:0 0 28px #a88eff33}
+.steps span:nth-child(3){background:#543795;border-color:#cbb0ff}
+.steps i{height:2px;background:#b1a4ff;position:relative;flex:1}
+.steps i:after,.steps i:before{content:"";background:#ecdbff;position:absolute;top:-3px;left:-4px;border-radius:50%;width:8px;height:8px}
+.steps i:after{left:auto;right:-4px}
+.restaurant{background:repeating-radial-gradient(ellipse at 0 108%,transparent 0 13px,#b57e431c 14px 15px,transparent 16px 21px),linear-gradient(110deg,#1d1516,#442a1e,#20191b);color:#f7d7a6}
+.menu{text-align:center;font:italic clamp(40px,5vw,70px) Georgia,serif;letter-spacing:-.055em;text-shadow:0 4px 15px #281709}
+.menu small{display:block;font:11px "DM Mono",monospace;letter-spacing:.36em;border-block:1px solid #ceab7160;padding:9px;margin-top:12px}
+.body{padding:clamp(21px,2.6vw,34px)}
+.label,.tags{font:12px/1.6 "DM Mono",monospace}
+.label{text-transform:uppercase;letter-spacing:.08em}
+.project h3{font:600 clamp(26px,2.5vw,36px)/1.16 "Space Grotesk",sans-serif;letter-spacing:-.04em;margin:10px 0 14px}
+.project p{font-size:16px;line-height:1.65;margin:0 0 20px;color:var(--muted)}
+.tags{color:#c8dafa}
+.actions{gap:24px;margin-top:22px}
+.actions a,summary{font-size:15px;font-weight:600;color:var(--accent);padding:5px 0;cursor:pointer}
+.actions a:hover,summary:hover{text-decoration:underline}
+details{margin-top:20px;padding-top:15px;border-top:1px solid var(--line)}
+details p{margin-top:14px!important}
+details p:last-child{margin-bottom:0}
+details h4{margin:18px 0 0}
+summary{color:#ccdbef}
+.expertise:hover{background:#123052}
+.expertise:hover p,.contact .section-intro,footer{color:var(--muted)}
+.contact-email{font-size:clamp(18px,6vw,52px)}
+@media(max-width:900px){.hero{min-height:auto;padding:145px 0 85px}.hero-copy{max-width:70%}.hero canvas{opacity:.72}.projects{gap:15px}.section-top{grid-template-columns:1fr}}
+@media(max-width:760px){.projects{grid-template-columns:1fr}.steps span{font-size:14px}.hero{padding:125px 0 205px}.hero canvas{width:120%;top:auto;bottom:-58px;height:340px;opacity:.92;mask-image:linear-gradient(180deg,transparent,#000 40%)}.hero-copy{max-width:100%}.nav-status{display:none}.nav-links{display:flex;gap:16px;font-size:12px}.nav-links a[href="#expertise"],.nav-links a[href="#stack"]{display:none}.nav{height:64px}h1{font-size:clamp(42px,10.8vw,76px)}.hero-actions,.contact-links{gap:15px}.btn{font-size:12px}.btn.primary{padding-inline:13px}.kicker{font-size:12px}.container{width:calc(100% - 36px)}section{padding:54px 0}.filter{font-size:13px;padding:9px 12px}.work-heading{margin-bottom:25px;gap:18px}.menu{font-size:46px}.contact-email{font-size:6.4vw}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 </style>
-
 </head>
-
 <body>
-
 <div class="progress" id="progress"></div>
-
 <nav>
-
   <div class="container nav">
-
     <a class="brand" href="#">anis<i>.ai</i></a>
-
     <div class="nav-links">
-
-      <a href="#about">About</a>
-
       <a href="#work">Work</a>
-
+      <a href="#about">About</a>
       <a href="#expertise">Expertise</a>
-
       <a href="#stack">Stack</a>
-
       <a href="#contact">Contact</a>
-
     </div>
-
     <div class="nav-status"><span class="status-dot"></span> AVAILABLE FOR PROJECTS</div>
-
   </div>
-
 </nav>
-
-<header class="hero container">
-
-  <div class="hero-grid">
-
-    <div class="reveal">
-
-      <div class="kicker">AI / MACHINE LEARNING / PYTHON</div>
-
-      <h1>Anis.<span class="hero-title-accent">AI & ML.</span></h1>
-
-      <p class="hero-copy">
-
-        I build intelligent products from the first dataset to the final deployed application —
-
-        combining machine learning, AI APIs, backend systems and clean interfaces.
-
-      </p>
-
-      <div class="hero-actions">
-
+<header class="hero">
+  <canvas id="wave" aria-hidden="true"></canvas>
+  <div class="container">
+    <div class="kicker">Anis Abdesselamyene</div>
+    <h1>AI &amp; ML<span class="hero-title-accent">Developer.</span></h1>
+    <p class="hero-copy">I build Python models, connect them to web applications and automate everyday tasks for small businesses.</p>
+    <div class="hero-actions">
         <a class="btn primary" href="#work">Explore my work ↓</a>
-
         <a class="btn" href="https://github.com/XenosPro" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-
         <a class="btn" href="https://www.linkedin.com/in/anis-abdesselamyene-b68036235/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-
       </div>
-
     </div>
-
-    <div class="hero-mark reveal">
-
-      <span class="mark-corner t">AI / 01</span>
-
-      <span class="mark-corner r">BUILD</span>
-
-      <span class="mark-corner b">PYTHON</span>
-
-      <span class="mark-corner br">2026</span>
-
-      <div class="mark-letter">A</div>
-
-    </div>
-
-  </div>
-
 </header>
-
-<div class="ticker" aria-hidden="true">
-
-  <div class="ticker-track">
-
-    <span>THINK</span><span>BUILD</span><span>EVALUATE</span><span>DEPLOY</span><span>LEARN</span>
-
-    <span>THINK</span><span>BUILD</span><span>EVALUATE</span><span>DEPLOY</span><span>LEARN</span>
-
-  </div>
-
-</div>
-
-<section id="about">
-
-  <div class="container">
-
-    <div class="section-top reveal">
-
-      <div class="section-num">01 / ABOUT</div>
-
-      <div>
-
-        <h2 class="section-title">Curiosity drives the work.</h2>
-
-        <p class="section-intro">I learn by building, and I build by understanding what happens underneath the interface.</p>
-
-      </div>
-
-    </div>
-
-    <div class="about-grid reveal">
-
-      <div class="about-main">
-
-        <p>
-
-          I'm Anis, an AI & Machine Learning developer focused on Python,
-
-          machine learning, deep learning and practical AI applications.
-
-        </p>
-
-        <p>
-
-          My projects go beyond notebooks: I work with data, train and evaluate models,
-
-          expose them through APIs, connect them to interfaces and ship usable applications.
-
-        </p>
-
-      </div>
-
-      <div class="about-facts">
-
-        <div class="fact">
-
-          <span class="fact-label">Primary focus</span>
-
-          <div class="fact-value">AI · Machine Learning · Python</div>
-
-        </div>
-
-        <div class="fact">
-
-          <span class="fact-label">Build style</span>
-
-          <div class="fact-value">End-to-end & product-minded</div>
-
-        </div>
-
-        <div class="fact">
-
-          <span class="fact-label">Current direction</span>
-
-          <div class="fact-value">Deploying real ML systems</div>
-
-        </div>
-
-      </div>
-
-    </div>
-
-  </div>
-
-</section>
-
 <section id="work">
-
   <div class="container">
-
-    <div class="section-top reveal">
-
-      <div class="section-num">02 / SELECTED WORK</div>
-
-      <div>
-
-        <h2 class="section-title">Things I've built.</h2>
-
-        <p class="section-intro">A selection of projects across machine learning, deep learning, LLM applications and full-stack development.</p>
-
-      </div>
-
-    </div>
-
-    <div class="project-tools reveal">
-
-      <div class="filters">
-
-        <button class="filter active" data-filter="all">All</button>
-
-        <button class="filter" data-filter="ml">Machine Learning</button>
-
-        <button class="filter" data-filter="ai">AI / LLM</button>
-
-        <button class="filter" data-filter="fullstack">Full Stack</button>
-
-        <button class="filter" data-filter="dl">Deep Learning</button>
-
-      </div>
-
-      <div class="project-count" id="project-count">06 projects</div>
-
-    </div>
-
+    <div class="work-heading"><h2 class="section-title">Selected work</h2>
+    <div class="filters" role="group" aria-label="Filter projects">
+      <button class="filter active" aria-pressed="true" data-filter="all">All</button>
+      <button class="filter" aria-pressed="false" data-filter="ai">AI &amp; ML</button>
+      <button class="filter" aria-pressed="false" data-filter="web">Web</button>
+      <button class="filter" aria-pressed="false" data-filter="automation">Automation</button>
+      <button class="filter" aria-pressed="false" data-filter="game">Games</button>
+    </div></div>
     <div class="projects">
-
-      <article class="project featured reveal tally" data-category="fullstack">
-
-        <div>
-
-          <div class="project-num">PROJECT 01 / FEATURED CLIENT WEBSITE</div>
-
+      <article class="project" data-category="ai web" id="al-azhar">
+        <div class="cover"><img src="images/lab.jpg" alt="Glassware and a blood sample from the Al-Azhar project artwork"></div>
+        <div class="body">
+          <span class="label">Applied ML · Healthcare</span>
           <h3>Al-Azhar Medical Lab</h3>
-
-          <p>A modern medical laboratory website focused on clear services, reliable diagnostics, patient information and a professional healthcare experience.</p>
-
+          <p>A lab website with appointment booking and patient dashboards. I built educational demos for kidney disease screening and blood-cell classification alongside a lab assistant.</p>
+          <div class="tags">React · FastAPI · TensorFlow.js · Supabase</div>
+          <div class="actions"><a href="https://al-azhar-medical-lab.vercel.app/" target="_blank" rel="noopener noreferrer">Visit website ↗</a><a href="https://github.com/XenosPro/al-azhar-medical-lab" target="_blank" rel="noopener noreferrer">Source code ↗</a></div>
+          <details><summary>How the models run</summary><p>The screening pipeline uses a Random Forest behind FastAPI. LabVision runs image inference in the browser. The Gemini assistant has its own backend. The demos require separate setup and have no clinical validation.</p></details>
         </div>
-
-        <div class="project-bottom">
-
-          <div class="tags"><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Vercel</span><span class="tag">Healthcare</span></div>
-
-          <a class="project-link" href="https://al-azhar-medical-lab.vercel.app/#about" target="_blank" rel="noopener noreferrer">Live website →</a>
-
-        </div>
-
       </article>
-
-      <article class="project side reveal insurance" data-category="ml">
-
-        <div>
-
-          <div class="project-num">PROJECT 02 / DEPLOYED</div>
-
-          <h3>Medical Insurance Cost Predictor</h3>
-
-          <p>Regression workflow from EDA and preprocessing to model comparison and a live Streamlit application.</p>
-
+      <article class="project" data-category="automation" id="nexus">
+        <div class="cover flow" aria-hidden="true"><div class="steps"><span>Inquiry</span><i></i><span>Route</span><i></i><span>Review</span></div></div>
+        <div class="body">
+          <span class="label">Automation · Prototype</span>
+          <h3>Project Nexus</h3>
+          <p>An n8n workflow sorts English and French customer inquiries into sales, support and general queues. It flags duplicate requests and prepares a reply for a person to review.</p>
+          <div class="tags">n8n · JavaScript · Node.js</div>
+          <div class="actions"><a href="https://github.com/XenosPro/project-nexus-n8n" target="_blank" rel="noopener noreferrer">View workflow ↗</a><a href="https://github.com/XenosPro/project-nexus-n8n/blob/main/test.cjs" target="_blank" rel="noopener noreferrer">Test cases ↗</a></div>
+          <details><summary>See an example</summary><p>“Mon compte affiche une erreur” routes to support with a French draft asking how the issue occurred. The prototype uses keyword rules and synthetic messages. It stops before delivery.</p></details>
         </div>
-
-        <div class="project-bottom">
-
-          <div class="tags"><span class="tag">Python</span><span class="tag">Scikit-learn</span><span class="tag">XGBoost</span><span class="tag">Streamlit</span></div>
-
-          <a class="project-link" href="https://xenospro-mby6albdvmq8kk9zddmyej.streamlit.app/" target="_blank" rel="noopener noreferrer">Live demo →</a>
-
-        </div>
-
       </article>
-
-      <article class="project half reveal alpha" data-category="ai">
-
-        <div>
-
-          <div class="project-num">PROJECT 03 / AI APPLICATION</div>
-
-          <h3>Project Alpha — AI Quiz Engine</h3>
-
-          <p>An interactive learning application using the Gemini API to generate and score machine-learning quizzes.</p>
-
+      <article class="project" data-category="web" id="tebnidja">
+        <div class="cover restaurant" aria-hidden="true"><div class="menu">Tebnidja<small>CHERCHELLOISE</small></div></div>
+        <div class="body">
+          <span class="label">Restaurant · Private demo</span>
+          <h3>Tebnidja Cherchelloise</h3>
+          <p>A mobile-friendly restaurant menu that lets customers choose sizes, adjust their cart and prepare an itemized WhatsApp order for the restaurant.</p>
+          <div class="tags">JavaScript · CSS · Node.js tests</div>
+          <details><summary>Read the case study</summary>
+            <h4>Keeping prices consistent</h4><p>The menu includes 69 products and 81 price variants. A customer can change quantities and sizes before reviewing the order, so a stale price can affect both the cart and the final message.</p>
+            <h4>Testing the menu</h4><p>I separated the approved price list from the interface and added regression tests to check every product ID and price variant. The demo prepares a draft for the customer to send. It does not process payments or submit orders automatically.</p>
+          </details>
         </div>
-
-        <div class="project-bottom">
-
-          <div class="tags"><span class="tag">Python</span><span class="tag">Gemini API</span><span class="tag">LLM</span><span class="tag">Streamlit</span></div>
-
-          <a class="project-link" href="https://portfolio-jtfvvzbahmudyad4e7binz.streamlit.app/" target="_blank" rel="noopener noreferrer">Live demo →</a>
-
-        </div>
-
       </article>
-
-      <article class="project half reveal tally" data-category="fullstack ai">
-
-        <div>
-
-          <div class="project-num">PROJECT 04 / FULL STACK + AI</div>
-
-          <h3>Tally — Budget & Expense Tracker</h3>
-
-          <p>Full-stack finance application with authentication, budgets, charts, CSV import and AI-assisted receipt extraction.</p>
-
+      <article class="project" data-category="game web" id="velocity">
+        <div class="cover"><img loading="lazy" src="images/velocity.webp" alt="A rooftop runner overlooks Project Velocity’s neon skyline"></div>
+        <div class="body">
+          <span class="label">Browser game · WebGL</span>
+          <h3>Project Velocity</h3>
+          <p>A first-person parkour game across three rooftop courses. Players chain jumps, slides and wall runs to beat their best times and compete on global leaderboards.</p>
+          <div class="tags">WebGL · TypeScript · Canvas</div>
+          <div class="actions"><a href="https://project-velocity-rooftop.nutty-frost-9094.chatgpt.site" target="_blank" rel="noopener noreferrer">Play the game ↗</a><a href="https://github.com/XenosPro/project-velocity" target="_blank" rel="noopener noreferrer">Source code ↗</a></div>
+          <details><summary>How run verification works</summary><p>Deterministic movement lets the server replay recorded inputs to verify submitted times. Adaptive resolution and a Canvas fallback help the game run on less powerful devices.</p></details>
         </div>
-
-        <div class="project-bottom">
-
-          <div class="tags"><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Supabase</span><span class="tag">AI Vision</span></div>
-
-          <a class="project-link" href="https://tally-streamlit.onrender.com" target="_blank" rel="noopener noreferrer">Open project →</a>
-
-        </div>
-
       </article>
-
-      <article class="project half reveal cats" data-category="dl ml">
-
-        <div>
-
-          <div class="project-num">PROJECT 05 / DEPLOYED AI · ROBUSTNESS</div>
-
-          <h3>Cats vs. Dogs — Two-Stage AI</h3>
-
-          <p>
-
-            Built a VGG16 transfer-learning classifier and evolved it into an experimental
-
-            two-model Streamlit application. MobileNetV2 screens for potentially unsupported
-
-            images before VGG16 predicts Cat or Dog.
-
-          </p>
-
-          <div class="cats-insight">
-
-            ENGINEERING INSIGHT / A lion was confidently classified as a dog in V1.
-
-            V3 can flag unfamiliar images instead of always forcing a binary answer.
-
-            This gate is experimental and may still make mistakes.
-
-          </div>
-
-        </div>
-
-        <div class="project-bottom">
-
-          <div class="tags">
-
-            <span class="tag">Python</span>
-
-            <span class="tag">TensorFlow</span>
-
-            <span class="tag">VGG16</span>
-
-            <span class="tag">MobileNetV2</span>
-
-            <span class="tag">Streamlit</span>
-
-            <span class="tag">Robustness</span>
-
-          </div>
-
-          <div class="cats-actions" aria-label="Cats vs Dogs project links">
-
-            <a class="project-link primary" href="https://cats-dogs-v3-experimental.streamlit.app/" target="_blank" rel="noopener noreferrer" aria-label="Try the experimental Cats vs Dogs V3 demo">V3 EXPERIMENTAL ↗</a>
-
-            <a class="project-link" href="https://cats-dogs-vgg16-demo.streamlit.app/" target="_blank" rel="noopener noreferrer" aria-label="Open the original Cats vs Dogs demo">V2 ORIGINAL ↗</a>
-
-            <a class="project-link" href="https://github.com/XenosPro/cats-dogs-vgg16-demo" target="_blank" rel="noopener noreferrer" aria-label="View the Cats vs Dogs source code">GITHUB ↗</a>
-
-          </div>
-
-        </div>
-
-      </article>
-
-      <article class="project half reveal flappy" data-category="fullstack">
-
-        <div>
-
-          <div class="project-num">PROJECT 06 / WEB BUILD</div>
-
-          <h3>Flappy Bird — Browser Game</h3>
-
-          <p>A compact vanilla JavaScript game using Canvas, physics, collision detection, scoring and animation.</p>
-
-        </div>
-
-        <div class="project-bottom">
-
-          <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Canvas</span></div>
-
-          <a class="project-link" href="https://xenospro.github.io/flappy-bird/" target="_blank" rel="noopener noreferrer">Play →</a>
-
-        </div>
-
-      </article>
-
     </div>
-
   </div>
-
 </section>
-
+<section id="about">
+  <div class="container">
+    <div class="section-top"><h2 class="section-title">About me</h2></div>
+    <div class="about-grid">
+      <div class="about-main">
+        <p>
+          My background in pharmaceutical engineering drew me to a software problem I could explore firsthand. How do you take a model from a notebook to a useful interface?</p>
+        <p>At Al-Azhar, I explored two approaches. A Python API handles structured data, while a browser model classifies cell images locally.</p>
+      </div>
+      <div class="about-facts">
+        <div class="fact">
+          <span class="fact-label">Primary focus</span>
+          <div class="fact-value">AI · Machine Learning · Python</div>
+        </div>
+        <div class="fact">
+          <span class="fact-label">Build style</span>
+          <div class="fact-value">From training data to web interfaces</div>
+        </div>
+        <div class="fact">
+          <span class="fact-label">Current direction</span>
+          <div class="fact-value">Applied ML and workflow automation</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 <section id="expertise">
-
   <div class="container">
-
-    <div class="section-top reveal">
-
-      <div class="section-num">03 / EXPERTISE</div>
-
+    <div class="section-top">
       <div>
-
-        <h2 class="section-title">What I work with.</h2>
-
-        <p class="section-intro">The technical areas I use to turn an idea into something that can be tested, deployed and improved.</p>
-
+        <h2 class="section-title">Expertise</h2>
       </div>
-
     </div>
-
-    <div class="expertise-grid reveal">
-
+    <div class="expertise-grid">
       <div class="expertise">
-
-        <div class="expertise-number">01</div>
-
         <h3>Machine Learning</h3>
-
         <p>EDA, preprocessing, feature engineering, regression, classification, calibration and model evaluation.</p>
-
       </div>
-
       <div class="expertise">
-
-        <div class="expertise-number">02</div>
-
         <h3>Deep Learning</h3>
-
         <p>CNNs, transfer learning, pretrained architectures and fine-tuning with TensorFlow and Keras.</p>
-
       </div>
-
       <div class="expertise">
-
-        <div class="expertise-number">03</div>
-
         <h3>AI & LLMs</h3>
-
         <p>LLM APIs, structured outputs, validation and integrating AI capabilities into usable applications.</p>
-
       </div>
-
       <div class="expertise">
-
-        <div class="expertise-number">04</div>
-
         <h3>AI Products</h3>
-
         <p>FastAPI backends, Streamlit apps, React interfaces, authentication and cloud deployment.</p>
-
       </div>
-
     </div>
-
   </div>
-
 </section>
-
 <section id="stack">
-
   <div class="container">
-
-    <div class="section-top reveal">
-
-      <div class="section-num">04 / TOOLKIT</div>
-
+    <div class="section-top">
       <div>
-
-        <h2 class="section-title">My tools.</h2>
-
-        <p class="section-intro">A practical stack for data, models, APIs and applications.</p>
-
+        <h2 class="section-title">Tools</h2>
       </div>
-
     </div>
-
-    <div class="stack-grid reveal">
-
+    <div class="stack-grid">
       <div class="stack-item"><b>Python</b><span>CORE / AUTOMATION / APIS</span></div>
-
       <div class="stack-item"><b>Pandas + NumPy</b><span>DATA / ANALYSIS</span></div>
-
       <div class="stack-item"><b>Scikit-learn</b><span>MACHINE LEARNING</span></div>
-
       <div class="stack-item"><b>TensorFlow + Keras</b><span>DEEP LEARNING</span></div>
-
       <div class="stack-item"><b>FastAPI</b><span>BACKEND / REST</span></div>
-
       <div class="stack-item"><b>React + TypeScript</b><span>FRONTEND</span></div>
-
-      <div class="stack-item"><b>Streamlit</b><span>ML APPLICATIONS</span></div>
-
+      <div class="stack-item"><b>n8n</b><span>WORKFLOW AUTOMATION</span></div>
       <div class="stack-item"><b>Git + GitHub</b><span>VERSION CONTROL</span></div>
-
     </div>
-
   </div>
-
 </section>
-
 <section id="contact" class="contact">
-
   <div class="container contact-inner">
-
-    <div class="section-top reveal">
-
-      <div class="section-num">05 / CONTACT</div>
-
+    <div class="section-top">
       <div>
-
         <h2 class="section-title">Let's build something useful.</h2>
-
-        <p class="section-intro">For AI, machine-learning, Python, data or full-stack project opportunities.</p>
-
+        <p class="section-intro">Get in touch about applied AI, workflow automation or web development.</p>
       </div>
-
     </div>
-
-    <a class="contact-email reveal" href="mailto:anisabdess01@gmail.com?subject=Portfolio%20Contact">anisabdess01@gmail.com</a>
-
-    <div class="contact-links reveal">
-
+    <a class="contact-email" href="mailto:anisabdess01@gmail.com?subject=Portfolio%20Contact">anisabdess01@gmail.com</a>
+    <div class="contact-links">
       <a class="btn primary" href="mailto:anisabdess01@gmail.com?subject=Portfolio%20Contact">Email me →</a>
-
       <a class="btn" href="https://github.com/XenosPro" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-
       <a class="btn" href="https://www.linkedin.com/in/anis-abdesselamyene-b68036235/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-
     </div>
-
   </div>
-
 </section>
-
 <footer>
-
   <div class="container footer-inner">
-
     <span>© 2026 ANIS / AI & MACHINE LEARNING</span>
-
     <span>THINK · BUILD · EVALUATE · DEPLOY</span>
-
   </div>
-
 </footer>
-
 <script>
-
 const progress = document.getElementById("progress");
-
 window.addEventListener("scroll", () => {
-
   const max = document.documentElement.scrollHeight - window.innerHeight;
-
   progress.style.width = (max > 0 ? window.scrollY / max * 100 : 0) + "%";
-
 }, {passive:true});
-
-const revealItems = document.querySelectorAll(".reveal");
-
-const observer = new IntersectionObserver((entries) => {
-
-  entries.forEach(entry => {
-
-    if(entry.isIntersecting){
-
-      entry.target.classList.add("visible");
-
-      observer.unobserve(entry.target);
-
-    }
-
-  });
-
-}, {threshold:.08});
-
-revealItems.forEach(el => observer.observe(el));
-
 const filters = document.querySelectorAll(".filter");
-
 const projects = document.querySelectorAll(".project");
-
-const count = document.getElementById("project-count");
-
 function filterProjects(category){
-
-  let visible = 0;
-
   projects.forEach(project => {
-
     const show = category === "all" || project.dataset.category.split(" ").includes(category);
-
     project.classList.toggle("hidden", !show);
-
-    if(show) visible++;
-
   });
-
-  count.textContent = String(visible).padStart(2,"0") + " projects";
-
 }
-
 filters.forEach(button => {
-
   button.addEventListener("click", () => {
-
-    filters.forEach(b => b.classList.remove("active"));
-
+    filters.forEach(b => { b.classList.remove("active"); b.setAttribute("aria-pressed",String(b===button)); });
     button.classList.add("active");
-
     filterProjects(button.dataset.filter);
-
   });
-
 });
-
+const canvas = document.querySelector('#wave');
+function renderWave(){
+  const ctx = canvas.getContext('2d');
+  if(!ctx) return;
+  const w=canvas.clientWidth, h=canvas.clientHeight, d=Math.min(2,window.devicePixelRatio||1);
+  canvas.width=w*d;canvas.height=h*d;
+  ctx.scale(d,d);
+  ctx.globalCompositeOperation='lighter';
+  for(let row=0; row<88;row++){
+    const v=row/87;
+    const curve=u=>h*(.53+.18*Math.sin(6.4*u-2.6+v*2.5)+.10*Math.cos(10*u+v*2.1)+.36*(v-.5)*Math.cos(6*u+1.8));
+    ctx.beginPath();
+    for(let j=0;j<=240;j++){
+      const u=j/240;
+      ctx.lineTo(w*u,curve(u));
+    }
+    ctx.strokeStyle='hsla('+(183+47*v)+',95%,57%,'+(.05+.23*(1-v)**2)+')';
+    ctx.lineWidth=.65;
+    ctx.stroke();
+    for(let k=0;k<=95;k++){
+      const u=k/95;
+      ctx.beginPath();ctx.arc(u*w,curve(u),.45+1.12*(1-v)**2,0,Math.PI*2);
+      ctx.fillStyle='rgba(85,210,255,'+(.18+.43*(1-v))+')';ctx.fill();
+    }
+  }
+}
+renderWave();
+window.addEventListener('resize',renderWave);
 </script>
-
 </body>
-
 </html>

@@ -1,10 +1,5 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "outputDirectory": "maintenance",
-  "rewrites": [
-    {
-      "source": "/(.*)",
-      "destination": "/index.html"
-    }
-  ]
+  "buildCommand": "mkdir -p dist && cp index.html dist/ && cp -R images dist/",
+  "outputDirectory": "dist"
 }
