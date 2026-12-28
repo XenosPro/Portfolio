@@ -309,31 +309,22 @@ summary{color:#ccdbef}
           <details><summary>How the models run</summary><p>The screening pipeline uses a Random Forest behind FastAPI. LabVision runs image inference in the browser. The Gemini assistant has its own backend. The demos require separate setup and have no clinical validation.</p></details>
         </div>
       </article>
-      <article class="project" data-category="automation" id="nexus">
-        <div class="cover flow" aria-hidden="true"><div class="steps"><span>Inquiry</span><i></i><span>Route</span><i></i><span>Review</span></div></div>
-        <div class="body">
-          <span class="label">Automation · Prototype</span>
-          <h3>Project Nexus</h3>
-          <p>An n8n workflow sorts English and French customer inquiries into sales, support and general queues. It flags duplicate requests and prepares a reply for a person to review.</p>
-          <div class="tags">n8n · JavaScript · Node.js</div>
-          <div class="actions"><a href="https://github.com/XenosPro/project-nexus-n8n" target="_blank" rel="noopener noreferrer">View workflow ↗</a><a href="https://github.com/XenosPro/project-nexus-n8n/blob/main/test.cjs" target="_blank" rel="noopener noreferrer">Test cases ↗</a></div>
-          <details><summary>See an example</summary><p>“Mon compte affiche une erreur” routes to support with a French draft asking how the issue occurred. The prototype uses keyword rules and synthetic messages. It stops before delivery.</p></details>
-        </div>
-      </article>
-      <article class="project" data-category="automation web" id="smart-enrollment">
+      <article class="project" data-category="automation web" id="nexus">
         <div class="cover enrollment-cover" aria-hidden="true">
           <div class="enrollment-map"><span class="stage">Enrollment</span><span class="arrow">→</span><span class="stage">Validate &amp; save</span><span class="arrow">→</span><span class="stage">Follow-up</span><small>Telegram alerts · 09:00 daily digest</small></div>
         </div>
         <div class="body">
-          <span class="label">Automation · Local CRM prototype</span>
-          <h3>Smart Enrollment V0.4</h3>
-          <p>A local enrollment and follow-up system for language schools. It validates requests, detects repeated applications, sends minimal Telegram alerts and gives reception staff a dashboard for managing prospects and reminders.</p>
+          <span class="label">Automation · Smart Enrollment V0.4</span>
+          <h3 id="smart-enrollment" style="scroll-margin-top:100px">Project Nexus</h3>
+          <p>A local enrollment and follow-up system for language schools. Smart Enrollment V0.4 validates requests, detects repeated applications, sends minimal Telegram alerts and gives reception staff a dashboard for managing prospects and reminders.</p>
           <div class="tags">n8n · Docker · SQLite · JavaScript · Telegram API</div>
+          <div class="actions"><a href="https://github.com/XenosPro/project-nexus-n8n" target="_blank" rel="noopener noreferrer">Public inquiry prototype ↗</a></div>
           <details><summary>Read the case study</summary>
             <h4>Model choice</h4><p>I chose rule-based automation rather than an AI model: enrollment validation, duplicate checks and follow-up dates need predictable behavior.</p>
             <h4>Process design</h4><p>New requests are validated and stored, followed by an immediate notification. Reception staff record calls, update statuses and set the next reminder. A separate 09:00 digest summarizes pending follow-ups; enrolled and closed records are excluded.</p>
             <h4>Implementation</h4><p>Four n8n workflows connect the form, dashboard, follow-up updates and scheduled reminders. Telegram alerts contain record references rather than student contact details. Local SQLite backups and reduced execution-history retention help limit unnecessary copies.</p>
-            <h4>Validation and limits</h4><p>Fictional-record tests covered intake, sequential duplicate detection, dashboard updates and reminders preview. Two automated test suites passed. Scheduled delivery and backup restoration still require confirmation. The prototype runs locally; source code is private for review.</p>
+            <h4>Validation and limits</h4><p>Fictional-record tests covered intake, sequential duplicate detection, dashboard updates and reminders preview. Two automated test suites passed. Scheduled delivery and backup restoration still require confirmation. The enrollment prototype runs locally; its source code is private for review.</p>
+            <h4>Public inquiry-routing prototype</h4><p>The public Nexus repository contains a separate workflow example that routes bilingual customer inquiries and prepares drafts for human review. It does not contain the private Smart Enrollment implementation.</p>
           </details>
         </div>
       </article>
