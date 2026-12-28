@@ -227,6 +227,13 @@ section{padding:86px 0}
 .steps i{height:2px;background:#b1a4ff;position:relative;flex:1}
 .steps i:after,.steps i:before{content:"";background:#ecdbff;position:absolute;top:-3px;left:-4px;border-radius:50%;width:8px;height:8px}
 .steps i:after{left:auto;right:-4px}
+
+.enrollment-cover{background:radial-gradient(circle at 50% 30%,#166b69 0%,transparent 68%),linear-gradient(115deg,#071e2e,#0e343c 56%,#091d2d)}
+.enrollment-map{width:88%;display:grid;grid-template-columns:minmax(0,1fr) 20px minmax(0,1fr) 20px minmax(0,1fr);align-items:center;gap:3px;color:#d8faf5;font:clamp(10px,1.1vw,14px)/1.25 "DM Mono",monospace;text-align:center}
+.enrollment-map .stage{min-width:0;border:1px solid #78bdb1;background:#103d43;border-radius:10px;padding:16px 4px;box-shadow:0 0 22px #6ce2bf25}
+.enrollment-map .stage:nth-child(3){background:#246c66;border-color:#a6e5d5}
+.enrollment-map .arrow{font-size:19px;color:#89d9ca}
+.enrollment-map small{display:block;grid-column:1/-1;font-size:clamp(10px,1vw,12px);color:#b5e4da;margin-top:14px}
 .restaurant{background:repeating-radial-gradient(ellipse at 0 108%,transparent 0 13px,#b57e431c 14px 15px,transparent 16px 21px),linear-gradient(110deg,#1d1516,#442a1e,#20191b);color:#f7d7a6}
 .menu{text-align:center;font:italic clamp(40px,5vw,70px) Georgia,serif;letter-spacing:-.055em;text-shadow:0 4px 15px #281709}
 .menu small{display:block;font:11px "DM Mono",monospace;letter-spacing:.36em;border-block:1px solid #ceab7160;padding:9px;margin-top:12px}
@@ -311,6 +318,23 @@ summary{color:#ccdbef}
           <div class="tags">n8n · JavaScript · Node.js</div>
           <div class="actions"><a href="https://github.com/XenosPro/project-nexus-n8n" target="_blank" rel="noopener noreferrer">View workflow ↗</a><a href="https://github.com/XenosPro/project-nexus-n8n/blob/main/test.cjs" target="_blank" rel="noopener noreferrer">Test cases ↗</a></div>
           <details><summary>See an example</summary><p>“Mon compte affiche une erreur” routes to support with a French draft asking how the issue occurred. The prototype uses keyword rules and synthetic messages. It stops before delivery.</p></details>
+        </div>
+      </article>
+      <article class="project" data-category="automation web" id="smart-enrollment">
+        <div class="cover enrollment-cover" aria-hidden="true">
+          <div class="enrollment-map"><span class="stage">Enrollment</span><span class="arrow">→</span><span class="stage">Validate &amp; save</span><span class="arrow">→</span><span class="stage">Follow-up</span><small>Telegram alerts · 09:00 daily digest</small></div>
+        </div>
+        <div class="body">
+          <span class="label">Automation · Local CRM prototype</span>
+          <h3>Smart Enrollment V0.4</h3>
+          <p>A local enrollment and follow-up system for language schools. It validates requests, detects repeated applications, sends minimal Telegram alerts and gives reception staff a dashboard for managing prospects and reminders.</p>
+          <div class="tags">n8n · Docker · SQLite · JavaScript · Telegram API</div>
+          <details><summary>Read the case study</summary>
+            <h4>Model choice</h4><p>I chose rule-based automation rather than an AI model: enrollment validation, duplicate checks and follow-up dates need predictable behavior.</p>
+            <h4>Process design</h4><p>New requests are validated and stored, followed by an immediate notification. Reception staff record calls, update statuses and set the next reminder. A separate 09:00 digest summarizes pending follow-ups; enrolled and closed records are excluded.</p>
+            <h4>Implementation</h4><p>Four n8n workflows connect the form, dashboard, follow-up updates and scheduled reminders. Telegram alerts contain record references rather than student contact details. Local SQLite backups and reduced execution-history retention help limit unnecessary copies.</p>
+            <h4>Validation and limits</h4><p>Fictional-record tests covered intake, sequential duplicate detection, dashboard updates and reminders preview. Two automated test suites passed. Scheduled delivery and backup restoration still require confirmation. The prototype runs locally; source code is private for review.</p>
+          </details>
         </div>
       </article>
       <article class="project" data-category="web" id="tebnidja">
