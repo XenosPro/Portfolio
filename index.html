@@ -219,6 +219,19 @@ section{padding:86px 0}
 .project:hover{border-color:#42739b}
 .project.hidden{display:none}
 .cover{aspect-ratio:2.24;overflow:hidden;position:relative;display:grid;place-items:center;background:#091831}
+.nexus-preview span{position:absolute;bottom:clamp(8px,1vw,16px);left:clamp(10px,1.2vw,18px);display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;line-height:1.2;color:#fff;background:#06162bf2;border:1px solid #8cdae5a8;border-radius:25px;padding:9px 15px}
+.nexus-preview svg{color:var(--accent)}
+.nexus-preview:is(:hover,:focus-visible) span{background:var(--accent);color:var(--dark)}
+.nexus-preview:is(:hover,:focus-visible) svg{color:inherit}
+.nexus-preview:focus-visible{outline:3px solid var(--accent);outline-offset:-4px;z-index:1}
+#nexus-player{width:min(1050px,96vw);max-width:96vw;padding:0;margin:auto;border:1px solid var(--line);border-radius:14px;background:#091831;color:var(--ink)}
+#nexus-player::backdrop{background:rgba(1,7,18,.88)}
+body:has(#nexus-player[open]){overflow:hidden}
+#nexus-player header{display:flex;align-items:center;justify-content:space-between;padding:6px 10px 6px 18px;gap:8px}
+#nexus-player button{cursor:pointer;color:var(--white);background:transparent;border:0;font-size:28px;width:44px;height:44px}
+#nexus-player video{display:block;width:100%;aspect-ratio:16/9;max-height:calc(90dvh - 108px);background:#000}
+#nexus-player .demo-info{display:flex;flex-wrap:wrap;justify-content:space-between;gap:5px 14px;padding:10px 18px;color:var(--muted);font-size:14px}
+#nexus-player a{color:var(--accent);text-decoration:underline}
 .cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .flow{background:radial-gradient(#5873b060 1px,transparent 1.5px) 0 0/16px 16px,radial-gradient(ellipse at 50% 60%,#372565,#0b1228 90%)}
 .steps{width:86%;display:flex;align-items:center;justify-content:center}
@@ -310,7 +323,10 @@ summary{color:#ccdbef}
         </div>
       </article>
       <article class="project" data-category="automation web" id="nexus">
-        <div class="cover"><img loading="lazy" src="images/nexus.webp" alt="Project Nexus smart enrollment system"></div>
+        <a class="cover nexus-preview" href="images/nexus/demo.mp4" aria-label="Watch Project Nexus demo, 1 minute, English captions">
+          <img loading="lazy" src="images/nexus.webp" alt="">
+          <span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 1.5v13L14 8z"/></svg>Watch demo · 1 min</span>
+        </a>
         <div class="body">
           <span class="label">Automation · Smart Enrollment V0.4</span>
           <h3 id="smart-enrollment" style="scroll-margin-top:100px">Project Nexus</h3>
@@ -448,7 +464,33 @@ summary{color:#ccdbef}
     <span>THINK · BUILD · EVALUATE · DEPLOY</span>
   </div>
 </footer>
+<dialog id="nexus-player" aria-labelledby="nexus-title">
+  <header><strong id="nexus-title">Nexus · Smart Enrollment</strong>
+    <form method="dialog"><button aria-label="Close demo" autofocus>×</button></form>
+  </header>
+  <video controls playsinline preload="none" poster="images/nexus/poster.jpg" src="images/nexus/demo.mp4" aria-label="Smart Enrollment walkthrough with English captions"></video>
+  <div class="demo-info"><span>Simulated workflow · Fictional data · English captions</span>
+    <a href="images/nexus/demo.mp4">Open MP4</a>
+  </div>
+</dialog>
 <script>
+const demoLink = document.querySelector(".nexus-preview");
+const demoDialog = document.getElementById("nexus-player");
+if (typeof demoDialog.showModal === "function") {
+  const video = demoDialog.querySelector("video");
+  demoLink.setAttribute("aria-haspopup", "dialog");
+  demoLink.addEventListener("click", event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    demoDialog.showModal();
+    video.play().catch(() => { /* Native controls remain available. */ });
+  });
+  demoDialog.addEventListener("close", () => video.pause());
+  demoDialog.addEventListener("click", event => {
+    if (event.target === demoDialog) demoDialog.close();
+  });
+}
+
 const progress = document.getElementById("progress");
 window.addEventListener("scroll", () => {
   const max = document.documentElement.scrollHeight - window.innerHeight;
